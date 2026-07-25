@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A complete and responsive to-do list web app with local storage, filters, search, dark mode, editing, and task tracking."
+    />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>TaskFlow | To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Smart plan, calm mind</p>
+          <h1>TaskFlow</h1>
+          <p id="dateTime" class="date-time">Loading date...</p>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          🌙
+        </button>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <div class="panel-heading">
+            <h2 id="form-title">Add a task</h2>
+            <p>Create, organize, and stay on top of your day.</p>
+          </div>
+
+          <form id="taskForm" class="task-form" novalidate>
+            <label for="taskInput" class="sr-only">Task title</label>
+            <div class="input-row">
+              <input
+                id="taskInput"
+                name="task"
+                type="text"
+                placeholder="What needs to be done?"
+                autocomplete="off"
+                required
+              />
+              <button id="submitBtn" type="submit">Add Task</button>
+            </div>
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="stats-grid" aria-label="Task statistics">
+            <article class="stat-card">
+              <span class="stat-label">Total</span>
+              <strong id="totalCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Completed</span>
+              <strong id="completedCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Pending</span>
+              <strong id="pendingCount">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+          <div class="panel-heading">
+            <h2 id="list-title">Your tasks</h2>
+            <p>Keep your plans moving with quick controls.</p>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box" for="searchInput">
+              <span class="sr-only">Search tasks</span>
+              <input id="searchInput" type="search" placeholder="Search tasks" />
+            </label>
+
+            <div class="filters" role="group" aria-label="Task filters">
+              <button class="filter-btn active" type="button" data-filter="all">All</button>
+              <button class="filter-btn" type="button" data-filter="pending">Pending</button>
+              <button class="filter-btn" type="button" data-filter="completed">Completed</button>
+            </div>
+          </div>
+
+          <div class="list-actions">
+            <button id="clearAllBtn" class="secondary-btn" type="button">Clear All</button>
+          </div>
+
+          <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
